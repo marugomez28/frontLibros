@@ -1,0 +1,57 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Gestión de Libros</h2>
+    <button class="btn btn-primary" routerLink="libros/nuevo">
+      + Nuevo libro
+    </button>
+  </div>
+
+  <input class="form-control mt-3"
+         placeholder="Buscar por autor..."
+         [(ngModel)]="filtro">
+
+  <div *ngIf="cargando" class="text-muted mt-3">
+    Cargando libros...
+  </div>
+
+  <table *ngIf="!cargando && librosFiltrados.length > 0"
+         class="table table-hover mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Autor</th>
+        <th>Descripción</th>
+        <th>Fecha</th>
+        <th>Costo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let libro of librosFiltrados; trackBy: trackId">
+        <td>{{ libro.id }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.descripcion || '—' }}</td>
+        <td>{{ libro.fechaPublicacion || '—' }}</td>
+        <td>${{ libro.costo }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2"
+                  (click)="editar(libro.id)">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm"
+                  (click)="eliminar(libro.id)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!cargando && librosFiltrados.length === 0"
+     class="text-muted mt-3">
+    No hay libros registrados
+  </p>
+
+</div>
